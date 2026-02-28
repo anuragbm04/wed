@@ -1,0 +1,299 @@
+ :root {
+            --accent-color: #06b6d4; /* Default Cyan */
+        }
+
+        body {
+            background-color: #050505;
+            color: #e2e8f0;
+        }
+
+        /* Theme Utilities */
+        .text-theme { color: var(--accent-color); transition: color 0.3s; }
+        .bg-theme { background-color: var(--accent-color); transition: background-color 0.3s; }
+        .border-theme { border-color: var(--accent-color); transition: border-color 0.3s; }
+        .hover-text-theme:hover { color: var(--accent-color); transition: color 0.3s; }
+
+        /* 3D Canvas */
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Main Footer Container */
+footer {
+    background-color: #050505; /* Deep Dark Background */
+    color: #e2e8f0;
+    padding: 60px 20px 20px;
+    font-family: sans-serif;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Layout Wrapper (Holds Links & Social Side-by-Side) */
+.footer-content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+/* Headings (Quick Links / Follow Us) */
+.footer-links-section h3,
+.footer-social-section h3 {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #fff;
+    border-left: 3px solid #06b6d4; /* Cyan Accent Bar */
+    padding-left: 10px;
+}
+
+/* --- Quick Links Section --- */
+.footer-links-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links-section li {
+    margin-bottom: 12px;
+}
+
+.footer-links-section a {
+    text-decoration: none;
+    color: #94a3b8; /* Muted Gray */
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+.footer-links-section a:hover {
+    color: #06b6d4; /* Cyan on Hover */
+    padding-left: 5px; /* Slight slide effect */
+}
+
+/* --- Social Media Section --- */
+.footer-social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05); /* Glass effect */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%; /* Circle shape */
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-social-icons a i {
+    font-size: 18px;
+}
+
+/* Social Hover Effects (Glow & Scale) */
+.footer-social-icons a:hover {
+    transform: translateY(-3px);
+    background: #06b6d4; /* Cyan Background on Hover */
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.6); /* Glow */
+    border-color: #06b6d4;
+}
+
+/* --- Copyright Section --- */
+.footer-copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.footer-copyright p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .footer-content-wrapper {
+        flex-direction: column; /* Stack vertically on mobile */
+        text-align: center;
+    }
+
+    /* Center align the accent bar on mobile */
+    .footer-links-section h3,
+    .footer-social-section h3 {
+        border-left: none;
+        border-bottom: 3px solid #06b6d4;
+        display: inline-block;
+        padding-left: 0;
+        padding-bottom: 5px;
+    }
+    
+    /* Center social icons on mobile */
+    .footer-social-icons {
+        justify-content: center;
+    }
+}
+
+/* --- Intro Article Section --- */
+.intro-container {
+    max-width: 800px;
+    margin: 0 auto 60px auto; /* Center it and add space below */
+    text-align: left;
+}
+
+.intro-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    color: #94a3b8; /* Soft gray for readability */
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.intro-highlight {
+    color: var(--accent-color); /* Uses your cyan accent */
+    font-weight: 600;
+}
+
+/* Mobile Adjustment */
+@media (max-width: 768px) {
+    .intro-title {
+        font-size: 1.8rem;
+    }
+    .intro-text {
+        font-size: 1rem;
+    }
+}
+
+     /* --- Prompt Grid Layout --- */
+    .prompts-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* Mobile: 1 column */
+        gap: 40px;
+        margin-bottom: 60px;
+    }
+
+    /* Desktop: 3 Columns */
+    @media (min-width: 1024px) {
+        .prompts-grid {
+            grid-template-columns: repeat(3, 1fr); 
+            align-items: start; /* Prevents stretching */
+        }
+    }
+
+    /* --- Card Styling --- */
+    .prompt-article {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* Header (Title) */
+    .prompt-header {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 5px;
+    }
+
+    .prompt-num {
+        color: var(--accent-color); 
+        margin-right: 5px;
+    }
+
+    /* --- Image Container (FIXED) --- */
+    .prompt-image-box {
+        width: 100%;
+        height: auto; /* Changed from fixed height to auto */
+        background-color: #000;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #1f2937;
+    }
+
+    .prompt-img {
+        width: 100%;
+        height: auto; /* Shows full image height */
+        display: block; /* Removes bottom gap */
+        opacity: 0.9;
+        /* transition: opacity 0.3s, transform 0.5s; */
+    }
+
+    /* .prompt-article:hover .prompt-img { */
+        /* opacity: 1; */
+        /* Removed scale transform to prevent layout shifting on hover */
+    /* } */
+
+    /* Text Panel (Glassmorphism) */
+    .prompt-text-panel {
+        position: relative;
+        background: rgba(30, 41, 59, 0.6);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-left: 4px solid var(--accent-color);
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .prompt-desc {
+        color: #d1d5db;
+        font-family: monospace;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        user-select: all; 
+    }
+
+    /* Copy Button */
+    .copy-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(0, 0, 0, 0.3);
+        color: #9ca3af;
+        border: none;
+        padding: 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+        color: #fff;
+        background: var(--accent-color);
+    }
